@@ -34,7 +34,7 @@ All notable changes to **Operation: European Front** are documented in this file
   - `UOEFThirdPersonCameraComponent` for adjustable camera distance, shoulder switching, camera collision, and smooth FOV/offset transitions.
   - `UOEFAnimInstance` C++ base class exposing locomotion and aim-offset state to Animation Blueprints.
   - Enhanced Input bindings and replicated movement/aiming states in `AOEFCharacter` and `AOEFPlayerController`.
-  - [Docs/CHARACTER_BLUEPRINT_SETUP.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CHARACTER_BLUEPRINT_SETUP.md) for placeholder UE5 assets.
+  - [Docs/CHARACTER_BLUEPRINT_SETUP.md](Docs/CHARACTER_BLUEPRINT_SETUP.md) for placeholder UE5 assets.
 - Initial Unreal Engine 5.4 project descriptor (`OperationEuropeanFront.uproject`) with `OnlineSubsystem`, `OnlineSubsystemNull`, `OnlineSubsystemUtils`, and `EnhancedInput` enabled.
 - Engine, Game, Input, and Scalability configuration files (`Config/`).
 - Build targets for Game (`OperationEuropeanFrontTarget`), Editor (`OperationEuropeanFrontEditorTarget`), and future Dedicated Server (`OperationEuropeanFrontServerTarget`).

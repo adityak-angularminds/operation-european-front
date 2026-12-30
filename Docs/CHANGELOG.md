@@ -1,6 +1,6 @@
 # Changelog (Docs)
 
-See root [CHANGELOG.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/CHANGELOG.md) for the canonical release history.
+See root [CHANGELOG.md](../CHANGELOG.md) for the canonical release history.
 
 ## [0.1.0-alpha] - 2026-12-30
 - Created initial UE 5.4 project configuration, target rules, and core C++ architectural classes.

@@ -64,11 +64,11 @@ stateDiagram-v2
 - **Wi-Fi AP/Client Isolation:** Must be disabled on the local router for peer-to-peer LAN discovery.
 
 ## 6. Cross-Platform LAN & Version Compatibility
-- See [Docs/CrossPlatform/CROSS_PLATFORM_NETWORKING.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CrossPlatform/CROSS_PLATFORM_NETWORKING.md) for Windows/Linux/macOS broadcast differences, `OEFVersionInfo.h` version checking, session expiration, and host migration limitations.
+- See [Docs/CrossPlatform/CROSS_PLATFORM_NETWORKING.md](CrossPlatform/CROSS_PLATFORM_NETWORKING.md) for Windows/Linux/macOS broadcast differences, `OEFVersionInfo.h` version checking, session expiration, and host migration limitations.
 
 ## 7. Local & Multi-PC Testing Procedure
 1. **Local Multi-Instance (Single PC, Windows UE5):**
    - In Unreal Editor: Set **Play Mode → Play As Listen Server**, **Number of Players = 2–4**, and test `HostLANSession` / `FindLANSessions` / `JoinByIPAddress("127.0.0.1", 7777)`, lobby ready toggles, host-only start, and client disconnect.
    - Or launch two standalone Windows processes: `OperationEuropeanFront.exe /Game/Maps/L_MainMenu -windowed -ResX=1280 -ResY=720`.
 2. **Physical Multi-PC LAN Testing:**
-   - Connect 2 to 16 Windows PCs to the same Ethernet switch or Wi-Fi router without internet access, apply the Windows Firewall rules, and execute `TEST 1` through `TEST 14` in [TESTING_PLAN.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/TESTING_PLAN.md).
+   - Connect 2 to 16 Windows PCs to the same Ethernet switch or Wi-Fi router without internet access, apply the Windows Firewall rules, and execute `TEST 1` through `TEST 14` in [TESTING_PLAN.md](TESTING_PLAN.md).

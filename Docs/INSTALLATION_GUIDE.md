@@ -3,7 +3,7 @@
 ## 1. Current Workspace Audit
 As of 2026-12-30, the current inspection environment is **Linux x86_64 (Ubuntu)** with `g++ 15.2.0`, `dotnet 10.0.116`, `git`, and `python3 3.14.4`. **Unreal Engine 5, Clang, Visual Studio 2022, and the Windows 10/11 SDK are NOT installed** in this environment.
 
-Because the target platforms are **Windows 10/11 (`Win64`), Linux (`Linux`), and macOS (`Mac`)**, building and packaging each target requires its respective platform SDK/toolchain. See [Docs/CrossPlatform/PLATFORM_DEPENDENCIES.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CrossPlatform/PLATFORM_DEPENDENCIES.md) for the complete cross-platform toolchain matrix.
+Because the target platforms are **Windows 10/11 (`Win64`), Linux (`Linux`), and macOS (`Mac`)**, building and packaging each target requires its respective platform SDK/toolchain. See [Docs/CrossPlatform/PLATFORM_DEPENDENCIES.md](CrossPlatform/PLATFORM_DEPENDENCIES.md) for the complete cross-platform toolchain matrix.
 
 ## 2. Required Software (Windows 10/11)
 1. **Epic Games Launcher & Unreal Engine 5.4**

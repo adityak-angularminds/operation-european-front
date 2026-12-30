@@ -1,6 +1,6 @@
 # Controls
 
-All controls are configurable in **Settings → Controls / Controller** using Unreal Engine's Enhanced Input system. For full PlayStation, Xbox, generic USB, and Steam Deck mappings, see [Docs/ControllerSupport/INPUT_MAPPING.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/ControllerSupport/INPUT_MAPPING.md).
+All controls are configurable in **Settings → Controls / Controller** using Unreal Engine's Enhanced Input system. For full PlayStation, Xbox, generic USB, and Steam Deck mappings, see [Docs/ControllerSupport/INPUT_MAPPING.md](ControllerSupport/INPUT_MAPPING.md).
 
 ## Default Keyboard & Mouse Bindings
 

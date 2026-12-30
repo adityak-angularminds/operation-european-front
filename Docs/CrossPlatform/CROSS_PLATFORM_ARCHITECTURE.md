@@ -4,7 +4,7 @@
 **Operation: European Front** uses a single, platform-independent Unreal Engine 5.4 C++ codebase across **Windows 10/11**, **Linux**, **macOS**, and **Steam Deck (Linux/Proton or native Linux)**:
 - **Zero Platform-Specific Gameplay Logic:** Movement (`UOEFCharacterMovementComponent`), combat (`UOEFCombatComponent`), health (`UOEFHealthComponent`), and all 4 GameModes use standard Unreal Engine APIs with identical serialization and server authority.
 - **Isolated Platform Rendering & Input:** Platform-specific RHI defaults live in `Config/Windows/WindowsEngine.ini` (DX12/DX11), `Config/Linux/LinuxEngine.ini` (Vulkan), and `Config/Mac/MacEngine.ini` (Metal).
-- **Consistent Networking:** All platforms communicate via `IpNetDriver` (UDP `7777`) and `OnlineSubsystemNull` (UDP `14001`), with version enforcement via [OEFVersionInfo.h](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Source/OperationEuropeanFront/Networking/OEFVersionInfo.h).
+- **Consistent Networking:** All platforms communicate via `IpNetDriver` (UDP `7777`) and `OnlineSubsystemNull` (UDP `14001`), with version enforcement via [OEFVersionInfo.h](../../Source/OperationEuropeanFront/Networking/OEFVersionInfo.h).
 
 ## 2. Architecture Diagram
 

@@ -2,9 +2,9 @@
 
 ## 1. Prerequisites
 Ensure Unreal Engine 5.4 and the target platform toolchain are installed:
-- Windows (`Win64`): [WINDOWS_BUILD_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CrossPlatform/WINDOWS_BUILD_GUIDE.md)
-- Linux (`Linux`): [LINUX_BUILD_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CrossPlatform/LINUX_BUILD_GUIDE.md)
-- macOS (`Mac`): [MACOS_BUILD_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CrossPlatform/MACOS_BUILD_GUIDE.md)
+- Windows (`Win64`): [WINDOWS_BUILD_GUIDE.md](CrossPlatform/WINDOWS_BUILD_GUIDE.md)
+- Linux (`Linux`): [LINUX_BUILD_GUIDE.md](CrossPlatform/LINUX_BUILD_GUIDE.md)
+- macOS (`Mac`): [MACOS_BUILD_GUIDE.md](CrossPlatform/MACOS_BUILD_GUIDE.md)
 
 ## 2. Development Build (Editor & Testing)
 From Windows Command Prompt or PowerShell (adjust `UE_5.4` path if needed):

@@ -41,7 +41,7 @@ classDiagram
 - `AOEFTeamDeathmatchGameMode` & `AOEFGameStateBase`: Team-tagged `PlayerStart` spawning (`Allied` / `Axis`), 1-second server match timer, kill/death/score tracking, sorted scoreboard (`GetSortedScoreboard`), respawn timer, and `PostMatch` winner announcement (`WinningTeam`, `OnMatchEnded`).
 
 ## 5. Cross-Platform Isolation & Version Compatibility
-- See [Docs/CrossPlatform/CROSS_PLATFORM_ARCHITECTURE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CrossPlatform/CROSS_PLATFORM_ARCHITECTURE.md) for RHI isolation (`Config/Windows`, `Config/Linux`, `Config/Mac`) and `OEFVersionInfo.h` protocol/content version enforcement.
+- See [Docs/CrossPlatform/CROSS_PLATFORM_ARCHITECTURE.md](CrossPlatform/CROSS_PLATFORM_ARCHITECTURE.md) for RHI isolation (`Config/Windows`, `Config/Linux`, `Config/Mac`) and `OEFVersionInfo.h` protocol/content version enforcement.
 
 ## 6. Planned Component Expansion (Remaining UI & Polish)
 - `UOEFHealthComponent` (ActorComponent): Server-authoritative health, damage intake, death/respawn events.

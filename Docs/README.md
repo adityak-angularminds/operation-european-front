@@ -19,24 +19,24 @@
 - **Network:** Local Wi-Fi or Gigabit Ethernet (no internet required)
 
 ## Installation & Build
-- See [INSTALLATION_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/INSTALLATION_GUIDE.md) for Unreal Engine 5, Visual Studio 2022, and Windows SDK setup.
-- See [BUILD_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/BUILD_GUIDE.md) for Development, Shipping, and Dedicated Server builds.
+- See [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) for Unreal Engine 5, Visual Studio 2022, and Windows SDK setup.
+- See [BUILD_GUIDE.md](BUILD_GUIDE.md) for Development, Shipping, and Dedicated Server builds.
 
 ## Documentation Index
 | Document | Purpose |
 | :--- | :--- |
-| [GAME_DESIGN_DOCUMENT.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/GAME_DESIGN_DOCUMENT.md) | Concept, gameplay, modes, factions, maps |
-| [TECHNICAL_ARCHITECTURE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/TECHNICAL_ARCHITECTURE.md) | C++ & Blueprint architecture, components, replication |
-| [NETWORKING_DOCUMENTATION.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/NETWORKING_DOCUMENTATION.md) | LAN sessions, discovery, IP connect, replication |
-| [MULTIPLAYER_SETUP_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/MULTIPLAYER_SETUP_GUIDE.md) | Hosting, joining, firewall & network setup |
-| [INSTALLATION_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/INSTALLATION_GUIDE.md) | UE5, Visual Studio, Windows SDK installation |
-| [BUILD_GUIDE.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/BUILD_GUIDE.md) | Compiling, packaging, troubleshooting |
-| [CONTROLS.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CONTROLS.md) | Keyboard & mouse default bindings |
-| [MAP_DESIGN_DOCUMENT.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/MAP_DESIGN_DOCUMENT.md) | 4 original WWII-inspired maps & spawn design |
-| [UI_UX_DOCUMENT.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/UI_UX_DOCUMENT.md) | Menus, lobby, server browser, HUD, scoreboard |
-| [TESTING_PLAN.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/TESTING_PLAN.md) | 14 LAN & gameplay test scenarios |
-| [BUG_TRACKER.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/BUG_TRACKER.md) | Known issues and resolution tracking |
-| [DEVELOPMENT_ROADMAP.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/DEVELOPMENT_ROADMAP.md) | 15-phase roadmap and milestones |
-| [CHANGELOG.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CHANGELOG.md) | Version history |
-| [ASSET_CATALOG.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/ASSET_CATALOG.md) | Original & licensed asset inventory |
-| [CONTRIBUTING.md](file:///home/am-pc-16/Downloads/MOH/OperationEuropeanFront/Docs/CONTRIBUTING.md) | Coding standards and workflow |
+| [GAME_DESIGN_DOCUMENT.md](GAME_DESIGN_DOCUMENT.md) | Concept, gameplay, modes, factions, maps |
+| [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) | C++ & Blueprint architecture, components, replication |
+| [NETWORKING_DOCUMENTATION.md](NETWORKING_DOCUMENTATION.md) | LAN sessions, discovery, IP connect, replication |
+| [MULTIPLAYER_SETUP_GUIDE.md](MULTIPLAYER_SETUP_GUIDE.md) | Hosting, joining, firewall & network setup |
+| [INSTALLATION_GUIDE.md](INSTALLATION_GUIDE.md) | UE5, Visual Studio, Windows SDK installation |
+| [BUILD_GUIDE.md](BUILD_GUIDE.md) | Compiling, packaging, troubleshooting |
+| [CONTROLS.md](CONTROLS.md) | Keyboard & mouse default bindings |
+| [MAP_DESIGN_DOCUMENT.md](MAP_DESIGN_DOCUMENT.md) | 4 original WWII-inspired maps & spawn design |
+| [UI_UX_DOCUMENT.md](UI_UX_DOCUMENT.md) | Menus, lobby, server browser, HUD, scoreboard |
+| [TESTING_PLAN.md](TESTING_PLAN.md) | 14 LAN & gameplay test scenarios |
+| [BUG_TRACKER.md](BUG_TRACKER.md) | Known issues and resolution tracking |
+| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | 15-phase roadmap and milestones |
+| [CHANGELOG.md](CHANGELOG.md) | Version history |
+| [ASSET_CATALOG.md](ASSET_CATALOG.md) | Original & licensed asset inventory |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Coding standards and workflow |
