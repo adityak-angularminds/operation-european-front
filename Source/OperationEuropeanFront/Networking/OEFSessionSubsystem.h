@@ -7,6 +7,8 @@
 #include "Teams/OEFTypes.h"
 #include "OEFSessionSubsystem.generated.h"
 
+class UNetDriver;
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOEFOnCreateSessionComplete, bool, bWasSuccessful);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOEFOnFindSessionsComplete, bool, bWasSuccessful, const TArray<FOEFSessionResult>&, Results);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOEFOnJoinSessionComplete, bool, bWasSuccessful);

@@ -181,7 +181,10 @@ void AOEFLobbyGameMode::HandleHostStartMatch(AOEFPlayerController* RequestingPla
 		*ResolveMapTravelPath(TargetMap),
 		*ResolveGameModeClassPath(TargetMode));
 	UE_LOG(LogOEFNet, Log, TEXT("Host starting match -> ServerTravel(%s)"), *TravelURL);
-	GetWorld()->ServerTravel(TravelURL);
+	if (UWorld* World = GetWorld())
+	{
+		World->ServerTravel(TravelURL);
+	}
 }
 
 void AOEFLobbyGameMode::EvaluateAllPlayersReady()

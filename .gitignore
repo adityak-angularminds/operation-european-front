@@ -1,0 +1,35 @@
+# Unreal Engine 5 generated directories
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# IDE & editor files
+.vs/
+.vscode/
+.idea/
+*.code-workspace
+*.sln
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+*.xcodeproj
+*.xcworkspace
+*.Makefile
+*.pro
+*.pri
+
+# Compiled / precompiled & log files
+*.log
+*.gch
+*.pch
+*.tmp
+*.bak
+*.dmp
+
+# OS metadata
+.DS_Store
+Thumbs.db

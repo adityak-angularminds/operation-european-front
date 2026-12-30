@@ -6,6 +6,8 @@
 #include "Systems/OEFInputSettings.h"
 #include "OEFInputDeviceSubsystem.generated.h"
 
+class APlayerController;
+
 UENUM(BlueprintType)
 enum class EOEFActiveInputDevice : uint8
 {

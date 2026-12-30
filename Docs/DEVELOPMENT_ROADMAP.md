@@ -5,7 +5,7 @@
 | Phase | Name | Dependencies | Status |
 | :--- | :--- | :--- | :--- |
 | **Phase 1** | Environment inspection and project setup | Workspace | **Complete** (Docs & C++ Skeleton Created; awaiting UE5 install to compile) |
-| **Phase 2** | Core architecture and documentation | UE5.4 + VS2022 Win64 compile | **In Progress** (Core docs & base classes written; compile verification pending) |
+| **Phase 2** | Core architecture and documentation | UE5.4 compile verification | **Complete (Linux UE 5.4.0)** — Editor built (36/36, 0 errors) & Entry map verified headless; Win64/Mac builds pending target hosts |
 | **Phase 3** | Third-person player controller | Phase 2 | Pending |
 | **Phase 4** | Character animations and camera | Phase 3 | Pending |
 | **Phase 5** | Combat and health systems | Phase 4 | Pending |

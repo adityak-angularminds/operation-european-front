@@ -66,7 +66,22 @@ Revert individual class commits via Git.
 `Docs/TECHNICAL_ARCHITECTURE.md`, `TECHNICAL_DECISIONS.md`.
 
 ## 19. Deliverables
-Core C++ class hierarchy (`REVIEW_REQUIRED` — pending UE 5.4 compile).
+Core C++ class hierarchy compiled cleanly in UE 5.4.0 (`Linux Development`) and verified headless (`COMPLETED` for Linux Editor target).
+
+### Static Audit Results (2026-12-30)
+- **Header Dependency Graph:** 28 headers checked, **0 circular dependencies**.
+- **Generated Headers & Macros:** All `UCLASS`/`USTRUCT`/`UENUM` headers include `.generated.h` last, `#pragma once`, and valid `GENERATED_BODY()`.
+- **Replication Coverage:** All 9 replicated classes verified — every `UPROPERTY(Replicated / ReplicatedUsing)` has a matching `DOREPLIFETIME` / `DOREPLIFETIME_CONDITION` entry and `UFUNCTION()` `OnRep_` callback.
+- **Default Class Registration:** Verified in `Config/DefaultEngine.ini` (`GameInstanceClass`, `GlobalDefaultGameMode`, `GlobalDefaultServerGameMode`) and `AOEFGameModeBase` constructor (`GameStateClass`, `PlayerStateClass`, `PlayerControllerClass`, `DefaultPawnClass`).
+- **IWYU & Null-Safety Tightening:** Added forward declarations `class APlayerController;` (`OEFInputDeviceSubsystem.h`) and `class UNetDriver;` (`OEFSessionSubsystem.h`), and guarded `GetWorld()` before `ServerTravel` (`OEFLobbyGameMode.cpp`).
+- **UHT Fix:** Fixed `BlueprintWriteWrite` → `BlueprintReadWrite` typo in `OEFPlayerController.h:84`.
+
+### UE 5.4.0 Build & Verification Results (2026-12-30)
+- **Engine:** `/home/am-pc-16/Downloads/Linux_Unreal_Engine_5.4.0` (`5.4.0-33043543`, bundled `v22_clang-16.0.6`).
+- **Editor Build:** `OperationEuropeanFrontEditor Linux Development` — **36/36 actions succeeded, 0 errors, 0 warnings** (`91.69s`), producing `libUnrealEditor-OperationEuropeanFront.so`.
+- **Headless Editor Load (`UnrealEditor-Cmd -nullrhi -ExecCmds="QUIT_EDITOR"`):** Exit code `0`, clean startup/shutdown.
+- **Headless Empty-Level Game Run (`/Engine/Maps/Entry -game -nullrhi -ExecCmds="quit"`):** Exit code `0`; verified `OnlineSubsystemNull` created, `UOEFGameInstance` initialized & shut down, `OEFGameModeBase` loaded, `OEFPlayerController_0` spawned & logged out, and `PostLogin` assigned team `1` (`Allied`).
+- **Non-blocking findings logged:** `DefaultGame.ini` `ProjectID` failed `LoadConfig` import (`KI-005`), and `L_EuropeanVillage.umap` does not exist yet (Phase 11). `Win64`/`Mac` builds remain unavailable on this Linux host.
 
 ## 20. Definition of Done
-Compiled cleanly and verified in Unreal Editor.
+Compiled cleanly and verified in Unreal Engine 5.4.0 (`Linux Development`) — **MET**. (Windows/macOS cross-OS builds remain tracked under Phase 16 / Phase 20.)

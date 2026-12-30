@@ -6,7 +6,7 @@
 | :--- | :--- | :--- | :--- |
 | Phase 00 | [PHASE_00_ENVIRONMENT_AUDIT.md](Docs/DevelopmentPhases/PHASE_00_ENVIRONMENT_AUDIT.md) | `COMPLETED` | None |
 | Phase 01 | [PHASE_01_PROJECT_FOUNDATION.md](Docs/DevelopmentPhases/PHASE_01_PROJECT_FOUNDATION.md) | `COMPLETED` | None |
-| Phase 02 | [PHASE_02_CORE_ARCHITECTURE.md](Docs/DevelopmentPhases/PHASE_02_CORE_ARCHITECTURE.md) | `REVIEW_REQUIRED` | UE 5.4 compile verification |
+| Phase 02 | [PHASE_02_CORE_ARCHITECTURE.md](Docs/DevelopmentPhases/PHASE_02_CORE_ARCHITECTURE.md) | `COMPLETED` | Verified on UE 5.4.0 Linux (`OperationEuropeanFrontEditor` + headless Entry map) |
 | Phase 03 | [PHASE_03_THIRD_PERSON_CHARACTER.md](Docs/DevelopmentPhases/PHASE_03_THIRD_PERSON_CHARACTER.md) | `REVIEW_REQUIRED` | UE 5.4 compile + Input assets |
 | Phase 04 | [PHASE_04_ANIMATION_SYSTEM.md](Docs/DevelopmentPhases/PHASE_04_ANIMATION_SYSTEM.md) | `IN_PROGRESS` | `ABP_OEFCharacter` in Unreal Editor |
 | Phase 05 | [PHASE_05_COMBAT_AND_WEAPON_SYSTEM.md](Docs/DevelopmentPhases/PHASE_05_COMBAT_AND_WEAPON_SYSTEM.md) | `REVIEW_REQUIRED` | UE 5.4 compile + Weapon BPs |

@@ -81,7 +81,7 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "OEF|Controls", meta = (ClampMin = "0.1", ClampMax = "5.0"))
 	float GamepadLookSensitivity = 1.5f;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintWriteWrite, Category = "OEF|Controls")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "OEF|Controls")
 	bool bInvertLookY = false;
 
 	UPROPERTY(BlueprintReadOnly, Category = "OEF|Settings")

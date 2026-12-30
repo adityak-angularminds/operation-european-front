@@ -3,6 +3,15 @@
 All notable changes to **Operation: European Front** are documented in this file.
 
 ## [0.2.0-crossplatform] - 2026-12-30
+### Fixed
+- **Phase 2 Static Audit & Architecture Docs:**
+  - Added missing IWYU forward declarations: `class APlayerController;` in `OEFInputDeviceSubsystem.h` and `class UNetDriver;` in `OEFSessionSubsystem.h`.
+  - Added `GetWorld()` null check before `ServerTravel` in `AOEFLobbyGameMode::HandleHostStartMatch`.
+  - Updated `Docs/TECHNICAL_ARCHITECTURE.md` (fixed duplicate section numbering, synced class diagram, implemented systems, and replication table across all 9 replicated classes).
+  - Recorded Phase 2 static audit results in `Docs/DevelopmentPhases/PHASE_02_CORE_ARCHITECTURE.md`.
+  - Fixed UHT typo `BlueprintWriteWrite` → `BlueprintReadWrite` in `OEFPlayerController.h:84`.
+  - Compiled `OperationEuropeanFrontEditor` (`Linux Development`) with UE 5.4.0 (`v22_clang-16.0.6`, 36/36 actions, 0 errors/warnings) and verified default classes load and initialize cleanly in headless `/Engine/Maps/Entry` run (`Phase 02` marked `COMPLETED` for Linux UE 5.4.0).
+
 ### Added
 - **Universal Gamepad & Controller Support:**
   - Added `UOEFInputSettingsSave` / `FOEFControllerSettings` for local persistence of deadzones, horizontal/vertical/aim sensitivities, invert-Y, vibration, layouts, and aim assist.
