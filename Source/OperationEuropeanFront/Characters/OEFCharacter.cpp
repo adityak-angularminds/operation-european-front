@@ -79,14 +79,24 @@ void AOEFCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	if (MoveAction)
 	{
 		EnhancedInput->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::InputMove);
+		EnhancedInput->BindAction(MoveAction, ETriggerEvent::Completed, this, &ThisClass::InputMoveCompleted);
+	}
+	if (MoveGamepadAction)
+	{
+		EnhancedInput->BindAction(MoveGamepadAction, ETriggerEvent::Triggered, this, &ThisClass::InputMoveGamepad);
+		EnhancedInput->BindAction(MoveGamepadAction, ETriggerEvent::Completed, this, &ThisClass::InputMoveGamepadCompleted);
 	}
 	if (LookAction)
 	{
 		EnhancedInput->BindAction(LookAction, ETriggerEvent::Triggered, this, &ThisClass::InputLook);
 	}
+	if (LookGamepadAction)
+	{
+		EnhancedInput->BindAction(LookGamepadAction, ETriggerEvent::Triggered, this, &ThisClass::InputLookGamepad);
+	}
 	if (JumpAction)
 	{
-		EnhancedInput->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
+		EnhancedInput->BindAction(JumpAction, ETriggerEvent::Started, this, &ThisClass::InputJumpStarted);
 		EnhancedInput->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
 	}
 	if (SprintAction)
@@ -107,6 +117,11 @@ void AOEFCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCompon
 	{
 		EnhancedInput->BindAction(AimAction, ETriggerEvent::Started, this, &ThisClass::InputAimStarted);
 		EnhancedInput->BindAction(AimAction, ETriggerEvent::Completed, this, &ThisClass::InputAimCompleted);
+	}
+	if (AimGamepadAction)
+	{
+		EnhancedInput->BindAction(AimGamepadAction, ETriggerEvent::Triggered, this, &ThisClass::InputAimGamepad);
+		EnhancedInput->BindAction(AimGamepadAction, ETriggerEvent::Completed, this, &ThisClass::InputAimGamepadCompleted);
 	}
 	if (SwitchShoulderAction)
 	{
@@ -157,24 +172,25 @@ UOEFCharacterMovementComponent* AOEFCharacter::GetOEFMovement() const
 	return Cast<UOEFCharacterMovementComponent>(GetCharacterMovement());
 }
 
-void AOEFCharacter::InputMove(const FInputActionValue& Value)
+bool AOEFCharacter::IsDead() const
 {
-	FVector2D MovementVector = Value.Get<FVector2D>();
-	if (!Controller || MovementVector.IsNearlyZero())
+	return HealthComponent && HealthComponent->IsDead();
+}
+
+void AOEFCharacter::SyncReplicatedMovementFlags(bool bNewSprinting, bool bNewWalking, bool bNewAiming)
+{
+	if (!HasAuthority())
 	{
 		return;
 	}
 
-	if (const AOEFPlayerController* OEFPC = Cast<AOEFPlayerController>(Controller))
-	{
-		const FOEFControllerSettings& Settings = OEFPC->GetControllerSettings();
-		if (MovementVector.Size() < Settings.LeftStickDeadzone)
-		{
-			return;
-		}
-		MovementVector *= Settings.MovementSensitivity;
-	}
+	bReplicatedSprinting = bNewSprinting;
+	bReplicatedWalking = bNewWalking;
+	bReplicatedAiming = bNewAiming;
+}
 
+void AOEFCharacter::ApplyMoveInput(const FVector2D& MovementVector)
+{
 	const FRotator YawRotation(0.0f, Controller->GetControlRotation().Yaw, 0.0f);
 	const FVector ForwardDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
 	const FVector RightDirection = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
@@ -183,10 +199,120 @@ void AOEFCharacter::InputMove(const FInputActionValue& Value)
 	AddMovementInput(RightDirection, MovementVector.X);
 }
 
+void AOEFCharacter::UpdateMovingCameraState()
+{
+	if (ThirdPersonCamera)
+	{
+		ThirdPersonCamera->SetMoving(bMovingKBM || bMovingGamepad);
+	}
+}
+
+void AOEFCharacter::UpdateAimState()
+{
+	const bool bNewAiming = !IsDead() && (bAimInputKBM || bAimInputGamepad);
+	if (bReplicatedAiming == bNewAiming)
+	{
+		return;
+	}
+
+	bReplicatedAiming = bNewAiming;
+	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
+	{
+		MoveComp->SetAiming(bNewAiming);
+	}
+	if (ThirdPersonCamera)
+	{
+		ThirdPersonCamera->SetAiming(bNewAiming);
+	}
+}
+
+void AOEFCharacter::InputMove(const FInputActionValue& Value)
+{
+	const FVector2D MovementVector = Value.Get<FVector2D>();
+	if (!Controller || IsDead() || MovementVector.IsNearlyZero())
+	{
+		bMovingKBM = false;
+		UpdateMovingCameraState();
+		return;
+	}
+
+	bMovingKBM = true;
+	UpdateMovingCameraState();
+	ApplyMoveInput(MovementVector);
+}
+
+void AOEFCharacter::InputMoveCompleted()
+{
+	bMovingKBM = false;
+	UpdateMovingCameraState();
+}
+
+void AOEFCharacter::InputMoveGamepad(const FInputActionValue& Value)
+{
+	FVector2D MovementVector = Value.Get<FVector2D>();
+	if (!Controller || IsDead())
+	{
+		bMovingGamepad = false;
+		UpdateMovingCameraState();
+		return;
+	}
+
+	if (const AOEFPlayerController* OEFPC = Cast<AOEFPlayerController>(Controller))
+	{
+		const FOEFControllerSettings& Settings = OEFPC->GetControllerSettings();
+		if (MovementVector.Size() < Settings.LeftStickDeadzone)
+		{
+			bMovingGamepad = false;
+			UpdateMovingCameraState();
+			return;
+		}
+		MovementVector *= Settings.MovementSensitivity;
+	}
+	else if (MovementVector.IsNearlyZero())
+	{
+		bMovingGamepad = false;
+		UpdateMovingCameraState();
+		return;
+	}
+
+	bMovingGamepad = true;
+	UpdateMovingCameraState();
+	ApplyMoveInput(MovementVector);
+}
+
+void AOEFCharacter::InputMoveGamepadCompleted()
+{
+	bMovingGamepad = false;
+	UpdateMovingCameraState();
+}
+
 void AOEFCharacter::InputLook(const FInputActionValue& Value)
 {
 	const FVector2D LookVector = Value.Get<FVector2D>();
-	if (!Controller)
+	if (!Controller || LookVector.IsNearlyZero())
+	{
+		return;
+	}
+
+	float Sens = 1.0f;
+	float InvertScale = 1.0f;
+	if (const AOEFPlayerController* OEFPC = Cast<AOEFPlayerController>(Controller))
+	{
+		const FOEFControllerSettings& Settings = OEFPC->GetControllerSettings();
+		const float AimScale = IsAiming() ? Settings.AimSensitivityMultiplier : 1.0f;
+		Sens = OEFPC->GetLookSensitivity() * AimScale;
+		InvertScale = Settings.bInvertYAxis ? -1.0f : 1.0f;
+	}
+
+	AddControllerYawInput(LookVector.X * Sens);
+	AddControllerPitchInput(LookVector.Y * Sens * InvertScale);
+}
+
+void AOEFCharacter::InputLookGamepad(const FInputActionValue& Value)
+{
+	const FVector2D LookVector = Value.Get<FVector2D>();
+	const UWorld* World = GetWorld();
+	if (!Controller || !World)
 	{
 		return;
 	}
@@ -197,24 +323,46 @@ void AOEFCharacter::InputLook(const FInputActionValue& Value)
 	if (const AOEFPlayerController* OEFPC = Cast<AOEFPlayerController>(Controller))
 	{
 		const FOEFControllerSettings& Settings = OEFPC->GetControllerSettings();
-		const bool bLikelyGamepad = OEFPC->IsInputKeyDown(EKeys::Gamepad_RightX) || OEFPC->IsInputKeyDown(EKeys::Gamepad_RightY);
-		if (bLikelyGamepad && LookVector.Size() < Settings.RightStickDeadzone)
+		if (LookVector.Size() < Settings.RightStickDeadzone)
 		{
 			return;
 		}
 
 		const float AimScale = IsAiming() ? Settings.AimSensitivityMultiplier : 1.0f;
-		HorizSens = (bLikelyGamepad ? Settings.HorizontalSensitivity : OEFPC->GetLookSensitivity()) * AimScale;
-		VertSens = (bLikelyGamepad ? Settings.VerticalSensitivity : OEFPC->GetLookSensitivity()) * AimScale;
+		HorizSens = Settings.HorizontalSensitivity * AimScale;
+		VertSens = Settings.VerticalSensitivity * AimScale;
 		InvertScale = Settings.bInvertYAxis ? -1.0f : 1.0f;
 	}
+	else if (LookVector.IsNearlyZero())
+	{
+		return;
+	}
 
-	AddControllerYawInput(LookVector.X * HorizSens);
-	AddControllerPitchInput(LookVector.Y * VertSens * InvertScale);
+	const float DeltaRate = GamepadLookTurnRateDegPerSec * World->GetDeltaSeconds();
+	AddControllerYawInput(LookVector.X * HorizSens * DeltaRate);
+	AddControllerPitchInput(LookVector.Y * VertSens * InvertScale * DeltaRate);
+}
+
+void AOEFCharacter::InputJumpStarted()
+{
+	if (IsDead())
+	{
+		return;
+	}
+	if (bIsCrouched)
+	{
+		UnCrouch();
+		return;
+	}
+	Jump();
 }
 
 void AOEFCharacter::InputSprintStarted()
 {
+	if (IsDead())
+	{
+		return;
+	}
 	if (bIsCrouched)
 	{
 		UnCrouch();
@@ -229,10 +377,6 @@ void AOEFCharacter::InputSprintStarted()
 	{
 		ThirdPersonCamera->SetSprinting(true);
 	}
-	if (!HasAuthority())
-	{
-		ServerSetSprinting(true);
-	}
 }
 
 void AOEFCharacter::InputSprintCompleted()
@@ -246,22 +390,23 @@ void AOEFCharacter::InputSprintCompleted()
 	{
 		ThirdPersonCamera->SetSprinting(false);
 	}
-	if (!HasAuthority())
-	{
-		ServerSetSprinting(false);
-	}
 }
 
 void AOEFCharacter::InputWalkStarted()
 {
+	if (IsDead())
+	{
+		return;
+	}
+
 	bReplicatedWalking = true;
 	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
 	{
 		MoveComp->SetWalking(true);
 	}
-	if (!HasAuthority())
+	if (ThirdPersonCamera)
 	{
-		ServerSetWalking(true);
+		ThirdPersonCamera->SetWalking(true);
 	}
 }
 
@@ -272,14 +417,19 @@ void AOEFCharacter::InputWalkCompleted()
 	{
 		MoveComp->SetWalking(false);
 	}
-	if (!HasAuthority())
+	if (ThirdPersonCamera)
 	{
-		ServerSetWalking(false);
+		ThirdPersonCamera->SetWalking(false);
 	}
 }
 
 void AOEFCharacter::InputCrouchToggle()
 {
+	if (IsDead())
+	{
+		return;
+	}
+
 	if (bIsCrouched)
 	{
 		UnCrouch();
@@ -296,36 +446,44 @@ void AOEFCharacter::InputCrouchToggle()
 
 void AOEFCharacter::InputAimStarted()
 {
-	bReplicatedAiming = true;
-	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
+	if (IsDead())
 	{
-		MoveComp->SetAiming(true);
+		return;
 	}
-	if (ThirdPersonCamera)
-	{
-		ThirdPersonCamera->SetAiming(true);
-	}
-	if (!HasAuthority())
-	{
-		ServerSetAiming(true);
-	}
+
+	bAimInputKBM = true;
+	UpdateAimState();
 }
 
 void AOEFCharacter::InputAimCompleted()
 {
-	bReplicatedAiming = false;
-	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
+	bAimInputKBM = false;
+	UpdateAimState();
+}
+
+void AOEFCharacter::InputAimGamepad(const FInputActionValue& Value)
+{
+	if (IsDead())
 	{
-		MoveComp->SetAiming(false);
+		bAimInputGamepad = false;
+		UpdateAimState();
+		return;
 	}
-	if (ThirdPersonCamera)
+
+	float TriggerDeadzone = 0.1f;
+	if (const AOEFPlayerController* OEFPC = Cast<AOEFPlayerController>(Controller))
 	{
-		ThirdPersonCamera->SetAiming(false);
+		TriggerDeadzone = OEFPC->GetControllerSettings().TriggerDeadzone;
 	}
-	if (!HasAuthority())
-	{
-		ServerSetAiming(false);
-	}
+
+	bAimInputGamepad = Value.Get<float>() > TriggerDeadzone;
+	UpdateAimState();
+}
+
+void AOEFCharacter::InputAimGamepadCompleted()
+{
+	bAimInputGamepad = false;
+	UpdateAimState();
 }
 
 void AOEFCharacter::InputSwitchShoulder()
@@ -378,10 +536,41 @@ void AOEFCharacter::InputPrevWeapon()
 
 void AOEFCharacter::HandleCharacterDeath(AController* VictimController, AController* KillerController)
 {
-	if (UCharacterMovementComponent* MoveComp = GetCharacterMovement())
+	bReplicatedSprinting = false;
+	bReplicatedWalking = false;
+	bReplicatedAiming = false;
+	bMovingKBM = false;
+	bMovingGamepad = false;
+	bAimInputKBM = false;
+	bAimInputGamepad = false;
+
+	if (bIsCrouched)
 	{
+		UnCrouch();
+	}
+
+	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
+	{
+		MoveComp->bWantsToCrouch = false;
+		MoveComp->SetSprinting(false);
+		MoveComp->SetWalking(false);
+		MoveComp->SetAiming(false);
 		MoveComp->DisableMovement();
 		MoveComp->StopMovementImmediately();
+	}
+	else if (UCharacterMovementComponent* CharMoveComp = GetCharacterMovement())
+	{
+		CharMoveComp->bWantsToCrouch = false;
+		CharMoveComp->DisableMovement();
+		CharMoveComp->StopMovementImmediately();
+	}
+	if (ThirdPersonCamera)
+	{
+		ThirdPersonCamera->SetAiming(false);
+		ThirdPersonCamera->SetSprinting(false);
+		ThirdPersonCamera->SetWalking(false);
+		ThirdPersonCamera->SetCrouching(false);
+		ThirdPersonCamera->SetMoving(false);
 	}
 	if (UCapsuleComponent* Capsule = GetCapsuleComponent())
 	{
@@ -389,8 +578,11 @@ void AOEFCharacter::HandleCharacterDeath(AController* VictimController, AControl
 	}
 	if (USkeletalMeshComponent* MeshComp = GetMesh())
 	{
-		MeshComp->SetSimulatePhysics(true);
-		MeshComp->SetCollisionProfileName(TEXT("Ragdoll"));
+		if (!IsRunningDedicatedServer() && MeshComp->GetPhysicsAsset())
+		{
+			MeshComp->SetSimulatePhysics(true);
+			MeshComp->SetCollisionProfileName(TEXT("Ragdoll"));
+		}
 	}
 
 	if (HasAuthority())
@@ -402,30 +594,19 @@ void AOEFCharacter::HandleCharacterDeath(AController* VictimController, AControl
 	}
 }
 
-void AOEFCharacter::ServerSetSprinting_Implementation(bool bNewSprinting)
+void AOEFCharacter::OnRep_ReplicatedSprinting()
 {
-	bReplicatedSprinting = bNewSprinting;
 	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
 	{
-		MoveComp->SetSprinting(bNewSprinting);
+		MoveComp->SetSprinting(bReplicatedSprinting);
 	}
 }
 
-void AOEFCharacter::ServerSetWalking_Implementation(bool bNewWalking)
+void AOEFCharacter::OnRep_ReplicatedWalking()
 {
-	bReplicatedWalking = bNewWalking;
 	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
 	{
-		MoveComp->SetWalking(bNewWalking);
-	}
-}
-
-void AOEFCharacter::ServerSetAiming_Implementation(bool bNewAiming)
-{
-	bReplicatedAiming = bNewAiming;
-	if (UOEFCharacterMovementComponent* MoveComp = GetOEFMovement())
-	{
-		MoveComp->SetAiming(bNewAiming);
+		MoveComp->SetWalking(bReplicatedWalking);
 	}
 }
 

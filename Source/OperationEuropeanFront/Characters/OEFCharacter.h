@@ -30,7 +30,7 @@ public:
 	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 
 	UFUNCTION(BlueprintPure, Category = "OEF|Movement")
-	bool IsSprinting() const { return bReplicatedSprinting; }
+	bool IsSprinting() const { return bReplicatedSprinting && !bIsCrouched && !bReplicatedWalking; }
 
 	UFUNCTION(BlueprintPure, Category = "OEF|Movement")
 	bool IsWalkingTactical() const { return bReplicatedWalking; }
@@ -47,12 +47,20 @@ public:
 	UFUNCTION(BlueprintPure, Category = "OEF|Combat")
 	UOEFCombatComponent* GetCombatComponent() const { return CombatComponent; }
 
+	/** Mirrors server-authoritative compressed movement flags for simulated proxy replication. */
+	void SyncReplicatedMovementFlags(bool bNewSprinting, bool bNewWalking, bool bNewAiming);
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void Destroyed() override;
 
 	void InputMove(const FInputActionValue& Value);
+	void InputMoveCompleted();
+	void InputMoveGamepad(const FInputActionValue& Value);
+	void InputMoveGamepadCompleted();
 	void InputLook(const FInputActionValue& Value);
+	void InputLookGamepad(const FInputActionValue& Value);
+	void InputJumpStarted();
 	void InputSprintStarted();
 	void InputSprintCompleted();
 	void InputWalkStarted();
@@ -60,6 +68,8 @@ protected:
 	void InputCrouchToggle();
 	void InputAimStarted();
 	void InputAimCompleted();
+	void InputAimGamepad(const FInputActionValue& Value);
+	void InputAimGamepadCompleted();
 	void InputSwitchShoulder();
 	void InputCameraZoom(const FInputActionValue& Value);
 	void InputFire();
@@ -70,14 +80,11 @@ protected:
 	UFUNCTION()
 	void HandleCharacterDeath(AController* VictimController, AController* KillerController);
 
-	UFUNCTION(Server, Reliable)
-	void ServerSetSprinting(bool bNewSprinting);
+	UFUNCTION()
+	void OnRep_ReplicatedSprinting();
 
-	UFUNCTION(Server, Reliable)
-	void ServerSetWalking(bool bNewWalking);
-
-	UFUNCTION(Server, Reliable)
-	void ServerSetAiming(bool bNewAiming);
+	UFUNCTION()
+	void OnRep_ReplicatedWalking();
 
 	UFUNCTION()
 	void OnRep_ReplicatedAiming();
@@ -101,7 +108,13 @@ protected:
 	TObjectPtr<UInputAction> MoveAction;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
+	TObjectPtr<UInputAction> MoveGamepadAction;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
 	TObjectPtr<UInputAction> LookAction;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
+	TObjectPtr<UInputAction> LookGamepadAction;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
 	TObjectPtr<UInputAction> JumpAction;
@@ -117,6 +130,12 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
 	TObjectPtr<UInputAction> AimAction;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
+	TObjectPtr<UInputAction> AimGamepadAction;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input|Tuning", meta = (ClampMin = "10.0", ClampMax = "360.0"))
+	float GamepadLookTurnRateDegPerSec = 120.0f;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
 	TObjectPtr<UInputAction> SwitchShoulderAction;
@@ -136,10 +155,10 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "OEF|Input")
 	TObjectPtr<UInputAction> PrevWeaponAction;
 
-	UPROPERTY(Replicated, BlueprintReadOnly, Category = "OEF|Movement")
+	UPROPERTY(ReplicatedUsing = OnRep_ReplicatedSprinting, BlueprintReadOnly, Category = "OEF|Movement")
 	bool bReplicatedSprinting = false;
 
-	UPROPERTY(Replicated, BlueprintReadOnly, Category = "OEF|Movement")
+	UPROPERTY(ReplicatedUsing = OnRep_ReplicatedWalking, BlueprintReadOnly, Category = "OEF|Movement")
 	bool bReplicatedWalking = false;
 
 	UPROPERTY(ReplicatedUsing = OnRep_ReplicatedAiming, BlueprintReadOnly, Category = "OEF|Combat")
@@ -147,4 +166,13 @@ protected:
 
 private:
 	UOEFCharacterMovementComponent* GetOEFMovement() const;
+	bool IsDead() const;
+	void ApplyMoveInput(const FVector2D& MovementVector);
+	void UpdateMovingCameraState();
+	void UpdateAimState();
+
+	bool bMovingKBM = false;
+	bool bMovingGamepad = false;
+	bool bAimInputKBM = false;
+	bool bAimInputGamepad = false;
 };

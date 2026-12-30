@@ -39,11 +39,32 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "OEF|Camera")
 	void SetSprinting(bool bNewSprinting);
 
+	UFUNCTION(BlueprintCallable, Category = "OEF|Camera")
+	void SetWalking(bool bNewWalking);
+
+	UFUNCTION(BlueprintCallable, Category = "OEF|Camera")
+	void SetMoving(bool bNewMoving);
+
 	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
 	bool IsRightShoulder() const { return bRightShoulder; }
 
 	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
 	float GetTargetCameraDistance() const { return DesiredArmLength; }
+
+	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
+	bool IsAiming() const { return bIsAiming; }
+
+	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
+	bool IsCrouching() const { return bIsCrouching; }
+
+	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
+	bool IsSprinting() const { return bIsSprinting; }
+
+	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
+	bool IsWalking() const { return bIsWalking; }
+
+	UFUNCTION(BlueprintPure, Category = "OEF|Camera")
+	bool IsMoving() const { return bIsMoving; }
 
 protected:
 	void ActivateInterpolationTick();
@@ -96,4 +117,6 @@ private:
 	bool bIsAiming = false;
 	bool bIsCrouching = false;
 	bool bIsSprinting = false;
+	bool bIsWalking = false;
+	bool bIsMoving = false;
 };

@@ -15,10 +15,10 @@ All controls are configurable in **Settings → Controls / Controller** using Un
 | Look / Aim Camera | `Mouse Move` | Configurable sensitivity & Y-invert |
 | Fire Weapon | `Left Mouse Button` | |
 | Aim / Zoom Camera | `Right Mouse Button` | Tightens third-person shoulder camera |
-| Adjust Camera Distance | `Mouse Wheel` | Smoothly zooms between `180–420 cm` |
+| Adjust Camera Distance | `=` / `-` (or `D-Pad Up/Down`) | Smoothly zooms between `180–420 cm` |
 | Switch Camera Shoulder | `V` | Toggles right/left shoulder offset |
 | Reload | `R` | |
-| Next / Previous Weapon | `Mouse Wheel` or `1`–`3` | |
+| Next / Previous Weapon | `Mouse Wheel` or `1`–`3` | Dedicated (no zoom conflict) |
 | Interact / Objective | `E` | Flag pickup / objective interaction |
 | Scoreboard | `Tab` (Hold) | |
 | Pause Menu | `Esc` | |

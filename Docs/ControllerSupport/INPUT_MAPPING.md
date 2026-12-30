@@ -17,4 +17,5 @@
 | **Reload** | `R` | `Square (□)` | `X` |
 | **Switch Weapon** | `Mouse Wheel` / `1–3` | `Triangle (△)` | `Y` |
 | **Pause** | `Esc` | `Options` | `Menu` |
-| **Equipment / Menu Nav** | Arrow Keys / `Tab` | `D-Pad` | `D-Pad` |
+| **Adjust Camera Distance** | `=` / `-` | `D-Pad Up / Down` | `D-Pad Up / Down` |
+| **Equipment / Menu Nav** | Arrow Keys / `Tab` | `D-Pad` (in menus) | `D-Pad` (in menus) |

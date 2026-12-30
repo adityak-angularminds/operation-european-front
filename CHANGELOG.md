@@ -3,6 +3,15 @@
 All notable changes to **Operation: European Front** are documented in this file.
 
 ## [0.2.0-crossplatform] - 2026-12-30
+### Added
+- **Phase 3 Character Hardening, Assets & Automated Tests:**
+  - Moved third-person camera vertical height (`StandingVerticalOffset`/`CrouchingVerticalOffset`) to `CameraBoom->TargetOffset.Z` (pitch-independent) and gated `SprintFOV` on `bIsSprinting && !bIsCrouching && !bIsWalking && bIsMoving`.
+  - Separated KBM and Gamepad input actions (`IA_MoveGamepad`, `IA_LookGamepad`, `IA_AimGamepad`) with framerate-independent gamepad turn rate (`GamepadLookTurnRateDegPerSec * DeltaSeconds`), analog trigger deadzone support, and zeroed `DefaultInput.ini` stick deadzones to eliminate double-deadzoning.
+  - Resolved `Mouse Wheel` conflict by binding `IA_CameraZoom` to `=`/`-` and `D-Pad Up/Down` (reserving `Mouse Wheel` for Phase 5 weapon switching).
+  - Removed unused legacy `ServerSetSprinting`/`ServerSetWalking`/`ServerSetAiming` RPCs; added `InputJumpStarted()` uncrouch-on-jump, `IsSprinting()` crouch/walk gating, death-time crouch/camera resets, and `!IsRunningDedicatedServer() && MeshComp->GetPhysicsAsset()` ragdoll guards.
+  - Added and passed 4/4 `OEF.Phase03` UE 5.4 automation tests (`EXIT CODE: 0`) and reload-verified 15 `.uasset` files (`12 IA_*`, `IMC_OEFDefault` with 23 mappings, `BP_OEFCharacter`, `BP_OEFPlayerController`).
+  - Set `UOEFCharacterMovementComponent` crouched half-height to `60.0f` (matching capsule radius `42.0f`) and synced server compressed flags back to `AOEFCharacter`.
+
 ### Fixed
 - **Phase 2 Static Audit & Architecture Docs:**
   - Added missing IWYU forward declarations: `class APlayerController;` in `OEFInputDeviceSubsystem.h` and `class UNetDriver;` in `OEFSessionSubsystem.h`.

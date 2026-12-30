@@ -1,4 +1,5 @@
 #include "Components/OEFCharacterMovementComponent.h"
+#include "Characters/OEFCharacter.h"
 #include "GameFramework/Character.h"
 
 UOEFCharacterMovementComponent::UOEFCharacterMovementComponent()
@@ -9,6 +10,7 @@ UOEFCharacterMovementComponent::UOEFCharacterMovementComponent()
 
 	NavAgentProps.bCanCrouch = true;
 	bCanWalkOffLedgesWhenCrouching = true;
+	SetCrouchedHalfHeight(60.0f);
 
 	MaxWalkSpeed = RunSpeed;
 	MaxWalkSpeedCrouched = 200.0f;
@@ -77,6 +79,14 @@ void UOEFCharacterMovementComponent::UpdateFromCompressedFlags(uint8 Flags)
 	if (bNewAiming != bIsAiming)
 	{
 		SetAiming(bNewAiming);
+	}
+
+	if (AOEFCharacter* OEFChar = Cast<AOEFCharacter>(CharacterOwner))
+	{
+		if (OEFChar->HasAuthority())
+		{
+			OEFChar->SyncReplicatedMovementFlags(bWantsToSprint != 0, bWantsToWalk != 0, bIsAiming != 0);
+		}
 	}
 }
 
